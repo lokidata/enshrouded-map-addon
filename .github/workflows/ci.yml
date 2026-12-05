@@ -1,9 +1,10 @@
 name: CI
 
+# On main the CI runs as the first job of the publish workflow (workflow_call): no image is pushed
+# from a commit whose tests failed. Pull requests run it directly.
 on:
-  push:
-    branches: [main]
   pull_request:
+  workflow_call:
 
 permissions: {}
 
