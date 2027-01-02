@@ -9,14 +9,14 @@ COPY frontend ./
 RUN npm run build
 
 # The tag keeps Dependabot on Python 3.13; the digest pins the exact image.
-FROM python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d AS build
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS build
 WORKDIR /build
 # Dependencies pinned and hash-checked (requirements.lock comes from `make lock`).
 COPY requirements.lock .
 RUN python -m venv /opt/venv \
  && /opt/venv/bin/pip install --no-cache-dir --require-hashes --only-binary=:all: -r requirements.lock
 
-FROM python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
 ENV PATH=/opt/venv/bin:$PATH PYTHONPATH=/srv/src PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 # Fixed packages that the pinned base image does not have yet (apt); Dependabot moves the base forward.
 # Bump APT_REFRESH to rebuild this layer when the GHA cache serves a stale apt result.
